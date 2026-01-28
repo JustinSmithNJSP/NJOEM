@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Key Contacts</title>
+
+  <style>
+    /* Small reset for consistent rendering inside an embed */
+    html, body { margin: 0; padding: 0; }
+    body { background: transparent; }
+
+    .contactWrap{
+      font-family: Segoe UI, Arial, sans-serif;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 4px 0 4px;
+      font-size: 15px; /* base font bump */
+      box-sizing: border-box;
+    }
+    .contactWrap *{ box-sizing: border-box; }
+
+    .contactTitle{
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 10px 2px;
+    }
+
+    .contactStack{
+      display: grid;
+      gap: 14px;
+    }
+
+    .cPlainText{
+      margin-top: 8px;
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .cCard{
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(0,0,0,.14);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+    .cCard:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(0,0,0,.16);
+    }
+
+    .cCard > summary{ list-style: none; }
+    .cCard > summary::-webkit-details-marker{ display:none; }
+
+    .cSummary{
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 16px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cBadge{
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #0f6cbd;
+      color: white;
+      width: fit-content;
+      white-space: nowrap;
+    }
+    .cBadge.state{ background: #2563eb; }
+    .cBadge.county{ background: #0e7490; }
+
+    .cH1{
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .cSub{
+      font-size: 15px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .cHint{
+      font-size: 14px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .cBody{
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid rgba(0,0,0,.08);
+      background: #fbfbfb;
+      animation: cBodyIn 240ms ease;
+    }
+
+    @keyframes cBodyIn{
+      from{ opacity: 0; transform: translateY(-6px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+
+    .cSectionTitle{
+      font-size: 15px;
+      font-weight: 800;
+      margin: 12px 0 10px 0;
+      color: #111827;
+    }
+
+    .cGrid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+    @media (max-width: 640px){
+      .cGrid{ grid-template-columns: 1fr; }
+    }
+
+    .cItem{
+      background: white;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .cName{
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cMeta{
+      font-size: 15px;
+      color: #374151;
+      word-break: break-word;
+    }
+    .cMeta a{
+      color: #0f6cbd;
+      text-decoration: none;
+    }
+    .cMeta a:hover{
+      text-decoration: underline;
+    }
+
+    .cCloseHint{
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+
+    .cCard[open]{
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+    }
+
+    .cCallout{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    .cCalloutTitle{
+      font-size: 14px;
+      font-weight: 900;
+      color: #111827;
+      margin: 0 0 8px 0;
+    }
+
+    .cCalloutBody{
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .cLineStrong{
+      font-weight: 800;
+      color: #111827;
+    }
+
+    /* Mini details (sub-categories) */
+    .cMini{
+      margin-top: 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+
+    .cMini > summary{ list-style: none; }
+    .cMini > summary::-webkit-details-marker{ display:none; }
+
+    .cMiniSummary{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cMiniTitle{
+      font-size: 15px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: .2px;
+    }
+
+    .cMiniHint{
+      font-size: 14px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .cMiniBody{
+      padding: 0 12px 12px 12px;
+      border-top: 1px solid rgba(0,0,0,.08);
+      background: rgba(251,251,251,.85);
+      animation: cMiniIn 200ms ease;
+    }
+
+    @keyframes cMiniIn{
+      from{ opacity: 0; transform: translateY(-4px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+
+    .cMiniSubTitle{
+      font-size: 14px;
+      font-weight: 800;
+      color: #374151;
+      margin: 8px 0 8px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .cCard, .cBody, .cMiniBody{ transition: none; animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contactWrap">
+    <div class="contactTitle">Key Contacts</div>
+
+    <div class="contactStack" aria-label="Contacts list">
+      <!-- FEMA -->
+      <details class="cCard">
+        <summary class="cSummary">
+          <div class="cBadge">FEMA</div>
+          <div class="cHead">
+            <div class="cH1">FEMA Contacts</div>
+            <div class="cSub">Project and program points of contact</div>
+          </div>
+          <div class="cHint">Click to expand</div>
+        </summary>
+
+        <div class="cBody">
+          <div class="cSectionTitle">FEMA Project/Sub-Grant POC&#39;s</div>
+
+          <div class="cPlainText">
+            Correspondence shall be addressed to the specific FEMA project or sub-grant POC and cc the applicable FEMA Program Supervisor.
+          </div>
+
+          <div class="cCallout">
+            <div class="cCalloutTitle">Letterhead Addressed to</div>
+            <div class="cCalloutBody">
+              <div class="cLineStrong">William McDonnell</div>
+              <div>Mitigation Division Director</div>
+              <div>FEMA Region 2</div>
+              <div>26 Federal Plaza</div>
+              <div>New York, NY 10278</div>
+            </div>
+          </div>
+
+          <div class="cSectionTitle" style="margin-top:14px;">Sub-Categories</div>
+
+          <!-- BRIC -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">BRIC</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Jack Heide</div>
+                  <div class="cMeta"><a href="mailto:john.heide@fema.dhs.gov">john.heide@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Kezia Hercules</div>
+                  <div class="cMeta"><a href="mailto:kezia.hercules@fema.dhs.gov">kezia.hercules@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- FMA -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">FMA</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Tom Mendez</div>
+                  <div class="cMeta"><a href="mailto:thomas.mendez@fema.dhs.gov">thomas.mendez@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Ashraf Raziq</div>
+                  <div class="cMeta"><a href="mailto:ashraf.raziq@fema.dhs.gov">ashraf.raziq@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Christine Piwonka Bernstein</div>
+                  <div class="cMeta"><a href="mailto:christine.piwonkabernstein@fema.dhs.gov">christine.piwonkabernstein@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- STORM-RLF -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">STORM-RLF</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Shannon McLachlan</div>
+                  <div class="cMeta"><a href="mailto:shannon.mclachlan@fema.dhs.gov">shannon.mclachlan@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Donovan Snype</div>
+                  <div class="cMeta"><a href="mailto:donovan.snype@fema.dhs.gov">donovan.snype@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Mike Foley</div>
+                  <div class="cMeta"><a href="mailto:Michael.Foley3@fema.dhs.gov">Michael.Foley3@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">General Mailbox</div>
+                  <div class="cMeta"><a href="mailto:FEMA-STORMRLF@fema.dhs.gov">FEMA-STORMRLF@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- EHP -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">EHP</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Bessie Weisman</div>
+                  <div class="cMeta"><a href="mailto:bessie.weisman@fema.dhs.gov">bessie.weisman@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Michael Audin</div>
+                  <div class="cMeta"><a href="mailto:michael.audin@fema.dhs.gov">michael.audin@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- FEMA Supervisors -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">FEMA Supervisors</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cMiniSubTitle">FMA, FMA Swift, HMGP, PDMC, and PDM Congressional Spending</div>
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Sharon Edwards</div>
+                  <div class="cMeta"><a href="mailto:Sharon.Edwards@fema.dhs.gov">Sharon.Edwards@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Jose Lebron</div>
+                  <div class="cMeta"><a href="mailto:Jose.Lebron@fema.dhs.gov">Jose.Lebron@fema.dhs.gov</a></div>
+                </div>
+              </div>
+
+              <div class="cMiniSubTitle" style="margin-top:12px;">BRIC, BRIC DTA, and CDRZ</div>
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">John (Jack) Heide</div>
+                  <div class="cMeta"><a href="mailto:john.heide@fema.dhs.gov">john.heide@fema.dhs.gov</a></div>
+                </div>
+              </div>
+
+              <div class="cMiniSubTitle" style="margin-top:12px;">STORM</div>
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Michael Foley</div>
+                  <div class="cMeta"><a href="mailto:Michael.Foley3@fema.dhs.gov">Michael.Foley3@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- FMAG -->
+          <details class="cMini">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">FMAG</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Main</div>
+                  <div class="cMeta"><a href="mailto:FEMA-R2-FMAG-TEAM@fema.dhs.gov">FEMA-R2-FMAG-TEAM@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">R2 Regional Watch Center</div>
+                  <div class="cMeta"><a href="mailto:FEMA-R2-WatchOfficer@fema.dhs.gov">FEMA-R2-WatchOfficer@fema.dhs.gov</a></div>
+                </div>
+              </div>
+
+              <div class="cMiniSubTitle" style="margin-top:12px;">Fire Duty Officer</div>
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Nicholas Purtell</div>
+                  <div class="cMeta"><a href="mailto:nicholas.purtell@fema.dhs.gov">nicholas.purtell@fema.dhs.gov</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Everett Conn</div>
+                  <div class="cMeta"><a href="mailto:everett.conn@fema.dhs.gov">everett.conn@fema.dhs.gov</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="cCloseHint">Click the FEMA card header again to collapse</div>
+        </div>
+      </details>
+
+      <!-- STATE -->
+      <details class="cCard">
+        <summary class="cSummary">
+          <div class="cBadge state">STATE</div>
+          <div class="cHead">
+            <div class="cH1">State Contacts</div>
+            <div class="cSub">NJOEM, NJSP, state partners</div>
+          </div>
+          <div class="cHint">Click to expand</div>
+        </summary>
+
+        <div class="cBody">
+          <div class="cSectionTitle">Additional Contacts</div>
+
+          <div class="cGrid">
+            <div class="cItem">
+              <div class="cName">Name Here</div>
+              <div class="cMeta"><a href="mailto:email@state.nj.us">email@state.nj.us</a></div>
+            </div>
+            <div class="cItem">
+              <div class="cName">Name Here</div>
+              <div class="cMeta"><a href="mailto:email@state.nj.us">email@state.nj.us</a></div>
+            </div>
+          </div>
+
+          <div class="cCloseHint">Click the card header again to collapse</div>
+        </div>
+      </details>
+
+      <!-- COUNTY -->
+      <details class="cCard">
+        <summary class="cSummary">
+          <div class="cBadge county">COUNTY</div>
+          <div class="cHead">
+            <div class="cH1">County Contacts</div>
+            <div class="cSub">County OEMs and key partners</div>
+          </div>
+          <div class="cHint">Click to expand</div>
+        </summary>
+
+        <div class="cBody">
+          <div class="cSectionTitle">New Jersey Counties</div>
+
+          <!-- 21 NJ Counties as sub-groups -->
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Atlantic County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:atlantic.county@county.nj.us">atlantic.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:atlantic.county@county.nj.us">atlantic.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Bergen County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:bergen.county@county.nj.us">bergen.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:bergen.county@county.nj.us">bergen.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Burlington County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:burlington.county@county.nj.us">burlington.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:burlington.county@county.nj.us">burlington.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Camden County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:camden.county@county.nj.us">camden.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:camden.county@county.nj.us">camden.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Cape May County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+
+            <div class="cMiniBody">
+              <div class="cGrid">
+
+                <div class="cItem">
+                  <div class="cName">Chris Leusner <span style="font-weight:600;">(Director)</span></div>
+                  <div class="cMeta">Office: 609-600-5055</div>
+                  <div class="cMeta">Cell: 609-374-4852</div>
+                  <div class="cMeta">
+                    <a href="mailto:christopher.leusner@co.cape-may.nj.us">
+                      christopher.leusner@co.cape-may.nj.us
+                    </a>
+                  </div>
+                </div>
+
+                <div class="cItem">
+                  <div class="cName">John Edwards</div>
+                  <div class="cMeta">Office: 609-600-5069</div>
+                  <div class="cMeta">Cell: 609-617-5010</div>
+                  <div class="cMeta">
+                    <a href="mailto:john.edwards@co.cape-may.nj.us">
+                      john.edwards@co.cape-may.nj.us
+                    </a>
+                  </div>
+                </div>
+
+                <div class="cItem">
+                  <div class="cName">Kevin McLaughlin</div>
+                  <div class="cMeta">Cell: 609-780-3020</div>
+                  <div class="cMeta">
+                    <a href="mailto:kevin.mclaughlin@co.cape-may.nj.us">
+                      kevin.mclaughlin@co.cape-may.nj.us
+                    </a>
+                  </div>
+                </div>
+
+                <div class="cItem">
+                  <div class="cName">Anne Marie Ricco</div>
+                  <div class="cMeta">Cell: 609-846-5943</div>
+                  <div class="cMeta">
+                    <a href="mailto:annemarie.ricco@co.cape-may.nj.us">
+                      annemarie.ricco@co.cape-may.nj.us
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="cPlainText" style="margin-top:12px;">
+                <a href="https://njoag.sharepoint.com/:x:/s/NJSPMitigationUnitTeam/IQC6yCSDEhe8RIGcbIXHWIUTAXSxjTdC_FqXJa8Euvse1nQ?e=j76pLa"
+                   target="_blank" rel="noopener noreferrer" style="font-weight:600;">
+                  Click here for Municipal contacts list
+                </a>
+              </div>
+
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Cumberland County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:cumberland.county@county.nj.us">cumberland.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:cumberland.county@county.nj.us">cumberland.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Essex County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:essex.county@county.nj.us">essex.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:essex.county@county.nj.us">essex.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Gloucester County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:gloucester.county@county.nj.us">gloucester.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:gloucester.county@county.nj.us">gloucester.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Hudson County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:hudson.county@county.nj.us">hudson.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:hudson.county@county.nj.us">hudson.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Hunterdon County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:hunterdon.county@county.nj.us">hunterdon.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:hunterdon.county@county.nj.us">hunterdon.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Mercer County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:mercer.county@county.nj.us">mercer.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:mercer.county@county.nj.us">mercer.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Middlesex County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:middlesex.county@county.nj.us">middlesex.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:middlesex.county@county.nj.us">middlesex.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Monmouth County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:monmouth.county@county.nj.us">monmouth.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:monmouth.county@county.nj.us">monmouth.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Morris County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:morris.county@county.nj.us">morris.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:morris.county@county.nj.us">morris.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Ocean County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:ocean.county@county.nj.us">ocean.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:ocean.county@county.nj.us">ocean.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Passaic County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:passaic.county@county.nj.us">passaic.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:passaic.county@county.nj.us">passaic.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Salem County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:salem.county@county.nj.us">salem.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:salem.county@county.nj.us">salem.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Somerset County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:somerset.county@county.nj.us">somerset.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:somerset.county@county.nj.us">somerset.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Sussex County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:sussex.county@county.nj.us">sussex.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:sussex.county@county.nj.us">sussex.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Union County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:union.county@county.nj.us">union.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:union.county@county.nj.us">union.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cMini cCounty">
+            <summary class="cMiniSummary">
+              <div class="cMiniTitle">Warren County</div>
+              <div class="cMiniHint">Click to expand</div>
+            </summary>
+            <div class="cMiniBody">
+              <div class="cGrid">
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:warren.county@county.nj.us">warren.county@county.nj.us</a></div>
+                </div>
+                <div class="cItem">
+                  <div class="cName">Name Here</div>
+                  <div class="cMeta"><a href="mailto:warren.county@county.nj.us">warren.county@county.nj.us</a></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="cCloseHint">Click the County card header again to collapse</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</body>
+</html>
